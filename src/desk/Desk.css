@@ -1340,6 +1340,11 @@
   color: #6a4630;
 }
 
+.tone-ratemyform .mac-card-art {
+  background: linear-gradient(160deg, #ffece6, #f6cdc3);
+  color: #84413a;
+}
+
 .tone-merrynails .mac-card-art {
   background: linear-gradient(160deg, #e6f5ec, #c9e7d6);
   color: #3f6b52;

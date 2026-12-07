@@ -46,6 +46,7 @@ import ProjectsBody from "./ProjectsBody.jsx";
 
 const cardTones = {
   tracer: "tone-tracer",
+  ratemyform: "tone-ratemyform",
   merrynails: "tone-merrynails",
   surfsafe: "tone-surfsafe",
   fittmm: "tone-fittmm",

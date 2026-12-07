@@ -38,13 +38,13 @@ export const about = {
       heading: "How I got here",
       paragraphs: [
         "I'm a first-generation college student, and I started college at 16 planning to become a veterinarian. Then I taught myself JavaScript, and building websites and small tools for my family showed me what I actually wanted to do.",
-        "I completed Hack Reactor's software engineering program, then came back to school to finish my Computer Science degree at Cal State Fullerton, where I've made the Dean's List in Fall 2025 and Spring 2026.",
+        "I completed Hack Reactor's software engineering program, then came back to school to finish my Computer Science degree at Cal State Fullerton, where I've made the Dean's List in Fall 2025 and Spring 2026 and received the Osher Reentry Scholarship.",
       ],
     },
     {
       heading: "What I like to build",
       paragraphs: [
-        "Software for real people. Tracer started from how many steps it takes to get help with whatever is on screen, and it's partly inspired by my parents' experience with technology and language barriers. Merry Nails is the website for my mom's salon. FITTMM was a three-person team project that I led.",
+        "Software for real people. Tracer started from how many steps it takes to get help with whatever is on screen, and it's partly inspired by my parents' experience with technology and language barriers. Merry Nails is the website for my mom's salon. FITTMM was a three-person team project that I led. RateMyForm, which I founded and lead as president, gives people personalized feedback on their exercise form.",
         "I care about the parts people don't see, too: keeping data private, making things easy to use, and testing what I ship.",
       ],
     },
@@ -115,6 +115,19 @@ export const projects = [
     ],
   },
 
+  {
+    id: "ratemyform",
+    name: "RateMyForm",
+    repo: "https://github.com/enobot/ratemyform",
+    tagline: "Founder & President · Personalized Exercise-Form Feedback",
+    stack: "Python | Streamlit | MediaPipe | OpenCV | NumPy | pytest",
+    bullets: [
+      "Lead RateMyForm as founder and president. It began as a 5-person CPSC 490 senior project at Cal State Fullerton, and funding is in progress with a verbal commitment.",
+      "Built the working prototype, starting with squats: you upload a side-view video and four body measurements, MediaPipe finds 33 body landmarks in every frame, and a knee-angle state machine (down below 140°, back up past 160°) counts each rep.",
+      "Scored every rep out of 10 with a plain-language reason for each deduction, once with the same rules for everyone and once with a torso-lean limit adjusted up to ±10° for the user's body proportions, so the same 50° lean scores 10.0 for long thighs and 7.6 for short ones.",
+      "Kept videos on the user's computer (localhost only, temporary copy deleted after analysis) and tested with 166 pytest tests and 16 synthetic squat scenarios, where all 76 reps were counted correctly.",
+    ],
+  },
   {
     id: "drawgorithms",
     name: "Drawgorithms",
@@ -229,6 +242,7 @@ export const experience = [
 export const achievements = [
   "Dean's List — Fall 2025; Spring 2026",
   "Emeritus Scholarship — Merit-based academic scholarship",
+  "Osher Reentry Scholarship — For students returning to college to finish their first bachelor's degree",
 ];
 
 export const tracer = {
@@ -280,11 +294,22 @@ export const tracer = {
 /** The résumé paper on the desk mirrors the PDF résumé
  *  (handoff/resume/resume.html): the same projects, order, taglines and
  *  stacks. Bullets come from `projects` so the laptop and the résumé can't
- *  drift apart; Merry Nails keeps the PDF's single line and Drawgorithms its
- *  two. Getsy made room for Drawgorithms on the one page; its entry stays in
- *  `projects`. */
+ *  drift apart; Drawgorithms keeps its two lines and RateMyForm its three.
+ *  Getsy made room for Drawgorithms on the one page, and RateMyForm took Merry
+ *  Nails' place; both entries stay in `projects` (Merry Nails is still on the
+ *  laptop). */
 export const resumeProjects = [
   { id: "tracer", tagline: "Windows screenshot assistant for ChatGPT", stack: "Electron, Node.js, JavaScript, OAuth 2.0 (PKCE)" },
+  {
+    id: "ratemyform",
+    tagline: "Founder & President · Personalized exercise-form feedback app",
+    stack: "Python, Streamlit, MediaPipe, OpenCV, pytest",
+    bullets: [
+      "Lead RateMyForm as founder and president; it began as a 5-person CPSC 490 senior project, and funding is in progress (verbal commitment).",
+      "Built the working prototype, starting with squats: MediaPipe finds 33 body landmarks per frame, a 140°/160° knee-angle state machine counts reps, and each rep is scored out of 10 with every deduction explained.",
+      "Personalized the torso-lean limit (±10°) from body proportions, so the same 50° lean scores 10.0 or 7.6 by body type; videos never leave the user's computer, and 166 pytest tests pass.",
+    ],
+  },
   {
     id: "drawgorithms",
     tagline: "Step-by-step code visualizer for interview practice",
@@ -297,15 +322,6 @@ export const resumeProjects = [
   { id: "surfsafe", tagline: "Privacy-first Chrome extension", stack: "TypeScript, Chrome Extensions API (Manifest V3), Playwright" },
   { id: "fittmm", tagline: "Fitness planning app, web + Android", stack: "React, FastAPI, MySQL, Kotlin, Java, Firebase" },
   { id: "portfolio", tagline: "Interactive résumé portfolio", stack: "React, Vite, Motion, Vercel" },
-
-  {
-    id: "merrynails",
-    tagline: "Website for a family-owned salon",
-    stack: "React, React Router, Tailwind CSS, Vercel",
-    bullets: [
-      "Built and deployed a four-page site where customers browse services and call to book; prices, hours and policies live in data files so the salon can update them without code changes.",
-    ],
-  },
 ].map((entry) => {
   const project = projects.find((item) => item.id === entry.id);
   return { ...project, ...entry, bullets: entry.bullets ?? project.bullets };
@@ -315,7 +331,7 @@ export const resumeEducation = {
   degree: "B.S. Computer Science",
   gpa: "GPA: 3.71/4.00",
   when: "Expected May 2027",
-  honors: "Dean's List (Fall 2025, Spring 2026) · Emeritus Scholarship (merit-based)",
+  honors: "Dean's List (Fall 2025, Spring 2026) · Emeritus Scholarship (merit-based) · Osher Reentry Scholarship",
   coursework:
     "Data Structures, Software Engineering, Operating Systems, Computer Organization & Assembly Language, SaaS Architecture & Implementation, Cybersecurity Foundations, Python Programming, Mathematical Structures (Discrete Math), Statistics",
   // Shown in italics after the finished courses.
@@ -326,6 +342,6 @@ export const resumeEducation = {
 };
 
 /** Everything on the laptop, bigger projects first. */
-export const laptopProjects = ["tracer", "drawgorithms", "fittmm", "blu", "surfsafe", "merrynails"].map((id) =>
+export const laptopProjects = ["tracer", "ratemyform", "drawgorithms", "fittmm", "blu", "surfsafe", "merrynails"].map((id) =>
   projects.find((project) => project.id === id),
 );

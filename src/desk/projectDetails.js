@@ -14,6 +14,16 @@ export const projectDetails = {
     ],
     walkthrough: true,
   },
+  ratemyform: {
+    about:
+      "RateMyForm gives personalized feedback on your exercise form, and it's being built to judge every exercise. The prototype starts with squats: from one side-view video it counts your reps, scores each one out of 10, explains every deduction, and adjusts how much forward lean is okay for your body proportions.",
+    status:
+      "Working prototype from our 5-person CPSC 490 senior project; I'm the founder and president, and funding is in progress. It handles squats so far, with the other exercises to follow, and the scores are prototype estimates: accuracy on real videos hasn't been measured yet. 166 automated tests pass.",
+    links: [
+      { href: "https://github.com/enobot/ratemyform", label: "GitHub" },
+      { href: "https://github.com/tkcaluag/RateMyForm", label: "Team repository" },
+    ],
+  },
   drawgorithms: {
     about:
       "Drawgorithms runs your JavaScript one step at a time and draws what it does: variables, arrays, maps, trees, linked lists and the call stack, next to the line that ran. It's for practicing coding-interview problems by watching your own code, bugs included.",
