@@ -70,6 +70,8 @@ function ResumePaper({
   shouldntWouldntTipId,
   drawgorithmsButtonRef,
   drawgorithmsTipId,
+  rateMyFormButtonRef,
+  rateMyFormTipId,
   feedbackButtonRef,
   onAbout,
   onTracer,
@@ -77,6 +79,7 @@ function ResumePaper({
   onBlu,
   onShouldntWouldnt,
   onDrawgorithms,
+  onRateMyForm,
   onFeedback,
 }) {
   const projectControls = {
@@ -85,6 +88,7 @@ function ResumePaper({
     blu: { buttonRef: bluButtonRef, tipId: bluTipId, onOpen: onBlu },
     surfsafe: { buttonRef: shouldntWouldntButtonRef, tipId: shouldntWouldntTipId, onOpen: onShouldntWouldnt },
     drawgorithms: { buttonRef: drawgorithmsButtonRef, tipId: drawgorithmsTipId, onOpen: onDrawgorithms },
+    ratemyform: { buttonRef: rateMyFormButtonRef, tipId: rateMyFormTipId, onOpen: onRateMyForm },
   };
 
   return (

@@ -16,6 +16,7 @@ const BluModal = lazy(() => import("./BluModal.jsx"));
 const DrawgorithmsModal = lazy(() => import("./DrawgorithmsModal.jsx"));
 const FeedbackModal = lazy(() => import("./FeedbackModal.jsx"));
 const FittmmModal = lazy(() => import("./FittmmModal.jsx"));
+const RateMyFormModal = lazy(() => import("./RateMyFormModal.jsx"));
 const ShouldntWouldntModal = lazy(() => import("./ShouldntWouldntModal.jsx"));
 const TracerModal = lazy(() => import("./TracerModal.jsx"));
 
@@ -25,6 +26,7 @@ export default function App() {
   const [bluOpen, setBluOpen] = useState(false);
   const [shouldntWouldntOpen, setShouldntWouldntOpen] = useState(false);
   const [drawgorithmsOpen, setDrawgorithmsOpen] = useState(false);
+  const [rateMyFormOpen, setRateMyFormOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [showWelcome, setShowWelcome] = useState(true);
@@ -38,6 +40,7 @@ export default function App() {
   const bluTipId = useId();
   const shouldntWouldntTipId = useId();
   const drawgorithmsTipId = useId();
+  const rateMyFormTipId = useId();
   const aboutTipId = useId();
   const paperTipId = useId();
   const macTitleId = useId();
@@ -48,6 +51,7 @@ export default function App() {
   const bluButtonRef = useRef(null);
   const shouldntWouldntButtonRef = useRef(null);
   const drawgorithmsButtonRef = useRef(null);
+  const rateMyFormButtonRef = useRef(null);
   const aboutButtonRef = useRef(null);
   const feedbackButtonRef = useRef(null);
   const paperRef = useRef(null);
@@ -88,6 +92,11 @@ export default function App() {
     (projectOpenerRef.current || drawgorithmsButtonRef.current)?.focus();
     projectOpenerRef.current = null;
   }, []);
+  const closeRateMyForm = useCallback(() => {
+    setRateMyFormOpen(false);
+    (projectOpenerRef.current || rateMyFormButtonRef.current)?.focus();
+    projectOpenerRef.current = null;
+  }, []);
   const closeAbout = useCallback(() => {
     setAboutOpen(false);
     (aboutOpenerRef.current || aboutButtonRef.current)?.focus();
@@ -115,6 +124,7 @@ export default function App() {
     else if (id === "blu") setBluOpen(true);
     else if (id === "surfsafe") setShouldntWouldntOpen(true);
     else if (id === "drawgorithms") setDrawgorithmsOpen(true);
+    else if (id === "ratemyform") setRateMyFormOpen(true);
   }, []);
   const closeDesk = useCallback(() => {
     if (!which) return;
@@ -149,6 +159,10 @@ export default function App() {
   const openDrawgorithmsFromResume = useCallback(() => {
     projectOpenerRef.current = null;
     setDrawgorithmsOpen(true);
+  }, []);
+  const openRateMyFormFromResume = useCallback(() => {
+    projectOpenerRef.current = null;
+    setRateMyFormOpen(true);
   }, []);
   const openBluFromResume = useCallback(() => {
     projectOpenerRef.current = null;
@@ -245,7 +259,7 @@ export default function App() {
 
   useEffect(() => {
     if (!ready || !which) return undefined;
-    if (tracerOpen || fittmmOpen || bluOpen || shouldntWouldntOpen || drawgorithmsOpen || aboutOpen || feedbackOpen) return undefined;
+    if (tracerOpen || fittmmOpen || bluOpen || shouldntWouldntOpen || drawgorithmsOpen || rateMyFormOpen || aboutOpen || feedbackOpen) return undefined;
     const root =
       which === "paper"
         ? sheetRef.current
@@ -283,7 +297,7 @@ export default function App() {
 
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [aboutOpen, bluOpen, closeDesk, drawgorithmsOpen, feedbackOpen, fittmmOpen, ready, shouldntWouldntOpen, tracerOpen, which]);
+  }, [aboutOpen, bluOpen, closeDesk, drawgorithmsOpen, feedbackOpen, fittmmOpen, rateMyFormOpen, ready, shouldntWouldntOpen, tracerOpen, which]);
 
   return (
     <div className="desk">
@@ -414,6 +428,8 @@ export default function App() {
         shouldntWouldntTipId={shouldntWouldntTipId}
         drawgorithmsButtonRef={drawgorithmsButtonRef}
         drawgorithmsTipId={drawgorithmsTipId}
+        rateMyFormButtonRef={rateMyFormButtonRef}
+        rateMyFormTipId={rateMyFormTipId}
         feedbackButtonRef={feedbackButtonRef}
         onAbout={openAboutFromResume}
         onTracer={openTracerFromResume}
@@ -421,6 +437,7 @@ export default function App() {
         onBlu={openBluFromResume}
         onShouldntWouldnt={openShouldntWouldntFromResume}
         onDrawgorithms={openDrawgorithmsFromResume}
+        onRateMyForm={openRateMyFormFromResume}
         onFeedback={openFeedback}
       />
       ) : null}
@@ -438,6 +455,7 @@ export default function App() {
         {bluOpen ? <BluModal onClose={closeBlu} /> : null}
         {shouldntWouldntOpen ? <ShouldntWouldntModal onClose={closeShouldntWouldnt} /> : null}
         {drawgorithmsOpen ? <DrawgorithmsModal onClose={closeDrawgorithms} /> : null}
+        {rateMyFormOpen ? <RateMyFormModal onClose={closeRateMyForm} /> : null}
         {aboutOpen ? <AboutModal onClose={closeAbout} /> : null}
         {feedbackOpen ? <FeedbackModal onClose={closeFeedback} /> : null}
       </Suspense>

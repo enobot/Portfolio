@@ -118,7 +118,6 @@ export const projects = [
   {
     id: "ratemyform",
     name: "RateMyForm",
-    repo: "https://github.com/enobot/ratemyform",
     tagline: "Founder & President · Personalized Exercise-Form Feedback",
     stack: "Python | Streamlit | MediaPipe | OpenCV | NumPy | pytest",
     bullets: [
