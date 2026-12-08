@@ -44,7 +44,7 @@ export const projectDetails = {
     about:
       "FITTMM is a fitness app with a React and FastAPI web version and an Android version in the same repository.",
     status: "Web walkthroughs are ready. The Android version is progress so far.",
-    links: [{ href: "https://github.com/enobot/FITTMM", label: "GitHub" }],
+    links: [{ href: "https://github.com/enobot/FITMM", label: "GitHub" }],
     walkthrough: true,
   },
   blu: {
