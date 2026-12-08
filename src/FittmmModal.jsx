@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { lockPageScroll } from "./lockPageScroll.js";
 
-const repo = "https://github.com/enobot/FITTMM";
+const repo = "https://github.com/enobot/FITMM";
 
 const clips = [
   {
@@ -182,7 +182,7 @@ export default function FittmmModal({ onClose }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              github.com/enobot/FITTMM
+              github.com/enobot/FITMM
             </a>
           </p>
         </section>

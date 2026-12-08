@@ -135,7 +135,7 @@ export const projects = [
   {
     id: "fittmm",
     name: "FITTMM",
-    repo: "https://github.com/enobot/FITTMM",
+    repo: "https://github.com/enobot/FITMM",
     tagline: "Full-Stack Fitness Web Application",
     stack: "React | FastAPI | MySQL | Kotlin | Java | Firebase",
     bullets: [
