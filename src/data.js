@@ -38,7 +38,7 @@ export const about = {
       heading: "How I got here",
       paragraphs: [
         "I'm a first-generation college student, and I started college at 16 planning to become a veterinarian. Then I taught myself JavaScript, and building websites and small tools for my family showed me what I actually wanted to do.",
-        "I completed Hack Reactor's software engineering program, then came back to school to finish my Computer Science degree at Cal State Fullerton, where I've made the Dean's List in Fall 2025 and Spring 2026 and received the Osher Reentry Scholarship.",
+        "I completed Hack Reactor's software engineering program, then came back to school to finish my Computer Science degree at Cal State Fullerton, where I've made the Dean's List in Fall 2025 and Spring 2026 and received the Emeritus Scholarship and the Osher Reentry Scholarship.",
       ],
     },
     {
