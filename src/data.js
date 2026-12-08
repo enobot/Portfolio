@@ -113,7 +113,7 @@ export const projects = [
     tagline: "Founder & President · Personalized Exercise-Form Feedback",
     stack: "Python | Streamlit | MediaPipe | OpenCV | NumPy | pytest",
     bullets: [
-      "Lead RateMyForm as founder and president, taking our 5-person CPSC 490 senior project at Cal State Fullerton toward commercialization.",
+      "Lead a 5-person engineering team as founder and president, taking our CPSC 490 senior project at Cal State Fullerton toward commercialization.",
       "Built the working prototype, starting with squats: you upload a side-view video and four body measurements, MediaPipe finds 33 body landmarks in every frame, and a knee-angle state machine (down below 140°, back up past 160°) counts each rep.",
       "Scored every rep out of 10 with a plain-language reason for each deduction, once with the same rules for everyone and once with a torso-lean limit adjusted up to ±10° for the user's body proportions, so on synthetic test data the same 50° lean scores 10.0 for long thighs and 7.6 for short ones.",
       "Kept videos on the user's computer (localhost only, temporary copy deleted after analysis) and tested with 166 pytest tests and 16 synthetic squat scenarios, where all 76 reps were counted correctly.",
@@ -304,7 +304,7 @@ export const resumeProjects = [
     tagline: "Founder & President · Personalized exercise-form feedback app",
     stack: "Python, Streamlit, MediaPipe, OpenCV, pytest",
     bullets: [
-      "Lead RateMyForm as founder and president, advancing our 5-person senior capstone project toward commercialization.",
+      "Lead a 5-person engineering team, taking our senior capstone project toward commercialization.",
       "Built the working prototype, starting with squats: MediaPipe tracks 33 body landmarks per frame, a knee-angle state machine counts reps, and each rep is scored out of 10 with every deduction explained.",
       "Personalized the torso-lean limit (±10°) from body proportions, so on synthetic test data the same 50° lean scores 10.0 or 7.6 by body type; videos stay on the user's computer, and 166 pytest tests pass.",
     ],
