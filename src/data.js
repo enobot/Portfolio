@@ -44,7 +44,7 @@ export const about = {
     {
       heading: "What I like to build",
       paragraphs: [
-        "Software for real people. Tracer started from how many steps it takes to get help with whatever is on screen, and it's partly inspired by my parents' experience with technology and language barriers. Merry Nails is the website for my mom's salon. FITTMM was a three-person team project that I led. RateMyForm, which I founded and lead as president, gives people personalized feedback on their exercise form.",
+        "Software for real people. Tracer started from how many steps it takes to get help with whatever is on screen, and it's partly inspired by my parents' experience with technology and language barriers. Merry Nails is the website for my mom's salon. I founded FITTMM and led its three-person team. RateMyForm, which I founded and lead as president, gives people personalized feedback on their exercise form.",
         "I care about the parts people don't see, too: keeping data private, making things easy to use, and testing what I ship.",
       ],
     },
@@ -139,7 +139,7 @@ export const projects = [
     tagline: "Full-Stack Fitness Web Application",
     stack: "React | FastAPI | MySQL | Kotlin | Java | Firebase",
     bullets: [
-      "Led a 3-person team building a workout-planning web app; owned the repository and merged 11 of the team's 16 merged pull requests.",
+      "Founded FITTMM and led its 3-person team building a workout-planning web app; owned the repository and merged 11 of the team's 16 merged pull requests.",
       "Built the React frontend (sign-in, multi-step plan builder, workout recording, progress history, lb/kg plate calculator) and integrated it with teammates' FastAPI/MySQL REST API.",
       "Building the Android version in Kotlin and Java on Firebase Auth and Firestore, with a repository layer for plans, sessions and profiles.",
     ],
@@ -334,7 +334,7 @@ export const resumeProjects = [
     tagline: "Fitness planning app, web + Android",
     stack: "React, FastAPI, MySQL, Kotlin, Java, Firebase",
     bullets: [
-      "Led a 3-person team building a full-stack fitness planning app; managed the repo and merged 11 of the team's 16 pull requests.",
+      "Founded FITTMM and led its 3-person team; managed the repo and merged 11 of the team's 16 pull requests.",
       "Developed the React frontend on a FastAPI/MySQL backend; building an Android version in Kotlin on Firebase.",
     ],
   },
