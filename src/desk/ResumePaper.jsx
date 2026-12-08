@@ -142,23 +142,29 @@ function ResumePaper({
       </header>
 
       <section>
-        <h2>Education</h2>
-        <div className="entry-head">
-          <p className="role">
-            <strong>{resumeEducation.degree}</strong>, <SchoolLink /> · {resumeEducation.gpa}
-          </p>
-          <p className="place">{resumeEducation.when}</p>
-        </div>
-        <p className="skill-line">
-          <strong>Honors:</strong> {resumeEducation.honors}
-        </p>
-        <p className="skill-line">
-          <strong>Relevant Coursework:</strong> {resumeEducation.coursework};{" "}
-          <em>In&nbsp;progress: {resumeEducation.courseworkInProgress}</em>
-        </p>
-        <p className="role">
-          <strong>{resumeEducation.certificate}</strong>, {resumeEducation.certificateFrom}
-        </p>
+        <h2>Experience</h2>
+        {experience.map((job) => (
+          <div className="entry" key={job.role}>
+            <div className="entry-head">
+              <p className="role">
+                <strong>{job.role}</strong>
+                {job.org === "school" ? (
+                  <>
+                    , <SchoolLink />
+                  </>
+                ) : (
+                  <>, {job.org}</>
+                )}
+              </p>
+              <p className="place">{job.dates}</p>
+            </div>
+            <ul className="bullets">
+              {job.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <section>
@@ -212,29 +218,23 @@ function ResumePaper({
       </section>
 
       <section>
-        <h2>Experience</h2>
-        {experience.map((job) => (
-          <div className="entry" key={job.role}>
-            <div className="entry-head">
-              <p className="role">
-                <strong>{job.role}</strong>
-                {job.org === "school" ? (
-                  <>
-                    , <SchoolLink />
-                  </>
-                ) : (
-                  <>, {job.org}</>
-                )}
-              </p>
-              <p className="place">{job.dates}</p>
-            </div>
-            <ul className="bullets">
-              {job.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <h2>Education</h2>
+        <div className="entry-head">
+          <p className="role">
+            <strong>{resumeEducation.degree}</strong>, <SchoolLink /> · {resumeEducation.gpa}
+          </p>
+          <p className="place">{resumeEducation.when}</p>
+        </div>
+        <p className="skill-line">
+          <strong>Honors:</strong> {resumeEducation.honors}
+        </p>
+        <p className="skill-line">
+          <strong>Relevant Coursework:</strong> {resumeEducation.coursework};{" "}
+          <em>In&nbsp;progress: {resumeEducation.courseworkInProgress}</em>
+        </p>
+        <p className="role">
+          <strong>{resumeEducation.certificate}</strong>, {resumeEducation.certificateFrom}
+        </p>
       </section>
 
       <p className="get-in-touch">
