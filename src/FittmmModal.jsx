@@ -123,7 +123,7 @@ export default function FittmmModal({ onClose }) {
             FITTMM is a fitness app with two versions in one repository. The
             web app uses React and a FastAPI backend with MySQL to keep user
             profiles and workout routines. The Android app is in the same repo,
-            built with Java, Kotlin, and Firebase.
+            built with Java and Kotlin; it signs in with Google and keeps each account's data on the phone.
           </p>
         </section>
 
@@ -136,7 +136,7 @@ export default function FittmmModal({ onClose }) {
             </div>
             <div>
               <dt>Android</dt>
-              <dd>Java, Kotlin, and Firebase, in the android folder of the same repo</dd>
+              <dd>Java and Kotlin with Google sign-in and on-device data, in the android folder of the same repo</dd>
             </div>
           </dl>
         </section>

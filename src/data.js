@@ -141,7 +141,7 @@ export const projects = [
     bullets: [
       "Founded FITTMM and led its 3-person team building a workout-planning web app; owned the repository and merged 11 of the team's 16 merged pull requests.",
       "Built the React frontend (sign-in, multi-step plan builder, workout recording, progress history, lb/kg plate calculator) and integrated it with teammates' FastAPI/MySQL REST API.",
-      "Building the Android version in Kotlin and Java on Firebase Auth and Firestore, with a repository layer for plans, sessions and profiles.",
+      "Building the Android version in Kotlin and Java with Google sign-in, keeping each account's plans, workouts and profile on the phone, with the API's rules ported to run on the device.",
     ],
   },
   {
@@ -335,7 +335,7 @@ export const resumeProjects = [
     stack: "React, FastAPI, MySQL, Kotlin, Java, Firebase",
     bullets: [
       "Founded FITTMM and led its 3-person team; managed the repo and merged 11 of the team's 16 pull requests.",
-      "Developed the React frontend on a FastAPI/MySQL backend; building an Android version in Kotlin on Firebase.",
+      "Developed the React frontend on a FastAPI/MySQL backend; building an Android version in Kotlin and Java with Google sign-in and data kept on the phone.",
     ],
   },
 ].map((entry) => {
