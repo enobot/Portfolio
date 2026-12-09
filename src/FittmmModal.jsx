@@ -35,6 +35,12 @@ const clips = [
     file: "plate-theme.mp4",
   },
   {
+    id: "android-demo",
+    group: "Android",
+    label: "Demo",
+    file: "android-demo.mp4",
+  },
+  {
     id: "android",
     group: "Android",
     label: "Progress so far",
@@ -138,7 +144,7 @@ export default function FittmmModal({ onClose }) {
         <section className="demo-section">
           <h3>Demo</h3>
           <p className="demo-lead">
-            Web recordings first, then the Android progress so far.
+            Web recordings first, then the Android demo and progress so far.
           </p>
 
           {["Web", "Android"].map((group) => (
