@@ -42,7 +42,24 @@ function CopyIcon() {
 import { MockFrame } from "react-mockframe";
 import "react-mockframe/styles/mockframe.css";
 import { laptopProjects, profile } from "../data.js";
+import { projectDetails } from "./projectDetails.js";
+import { projectInView, tabIndexForKey } from "./projectTabs.js";
 import ProjectsBody from "./ProjectsBody.jsx";
+
+// One tab per project on the open screen, in the same order as the page
+// (ProjectsBody skips a project without details, so the tabs do too).
+const tabProjects = laptopProjects.filter((project) => projectDetails[project.id]);
+
+// How far `node` sits from the top of `container`'s scrolling content.
+// offsetTop ignores the transforms that scale the laptop, unlike
+// getBoundingClientRect, so it lines up with scrollTop.
+function offsetWithin(node, container) {
+  let top = 0;
+  for (let element = node; element && element !== container; element = element.offsetParent) {
+    top += element.offsetTop;
+  }
+  return top;
+}
 
 const cardTones = {
   tracer: "tone-tracer",
@@ -236,6 +253,70 @@ export function MacBook({ prepared, open, ready, titleId, buttonRef, onOpen, onC
   const reduced = useReducedMotion();
   const transition = liftTransition(reduced);
   const rootRef = useRef(null);
+  const liveRef = useRef(null);
+  const tabRefs = useRef([]);
+  // After a tab jumps to a project, that tab stays highlighted until the
+  // visitor scrolls on their own. Otherwise a project near the end, whose top
+  // can't reach the top of the screen, would hand the highlight to the last one.
+  const jumpedRef = useRef(false);
+  const [inView, setInView] = useState(0);
+
+  // While the laptop is open, the tab of the project in view is highlighted.
+  useEffect(() => {
+    const live = liveRef.current;
+    if (!live || !open) return undefined;
+    jumpedRef.current = false;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      if (jumpedRef.current) return;
+      const tops = [...live.querySelectorAll("[data-project]")].map((node) => offsetWithin(node, live));
+      const index = projectInView(tops, live.scrollTop, live.clientHeight, live.scrollHeight);
+      if (index >= 0) setInView(index);
+    }
+    function onScroll() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+    function onUserScroll() {
+      jumpedRef.current = false;
+    }
+    update();
+    live.addEventListener("scroll", onScroll, { passive: true });
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      live.addEventListener(type, onUserScroll, { passive: true });
+    }
+    return () => {
+      window.cancelAnimationFrame(frame);
+      live.removeEventListener("scroll", onScroll);
+      for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+        live.removeEventListener(type, onUserScroll);
+      }
+    };
+  }, [open]);
+
+  // A tab scrolls the page to its project and moves focus there, so Tab
+  // carries on into that project's links.
+  function jumpTo(index) {
+    const live = liveRef.current;
+    const article = live?.querySelector(`[data-project="${tabProjects[index].id}"]`);
+    if (!live || !article) return;
+    jumpedRef.current = true;
+    setInView(index);
+    live.scrollTo({
+      top: index === 0 ? 0 : Math.max(0, offsetWithin(article, live) - 12),
+      behavior: reduced ? "auto" : "smooth",
+    });
+    article.focus({ preventScroll: true });
+  }
+
+  function onTabKey(event) {
+    const current = tabRefs.current.indexOf(event.target);
+    if (current < 0) return;
+    const next = tabIndexForKey(event.key, current, tabProjects.length);
+    if (next < 0) return;
+    event.preventDefault();
+    tabRefs.current[next]?.focus();
+  }
 
   // The resting laptop is covered by its click target, so wheel turns over it
   // are passed to the screen's project grid.
@@ -283,10 +364,35 @@ export function MacBook({ prepared, open, ready, titleId, buttonRef, onOpen, onC
                     Close
                   </button>
                 )}
+                {open && (
+                  <nav
+                    className={ready ? "mac-tabs is-shown" : "mac-tabs"}
+                    aria-labelledby={titleId}
+                    inert={ready ? undefined : true}
+                  >
+                    <div className="mac-tab-row" onKeyDown={onTabKey}>
+                      {tabProjects.map((project, index) => (
+                        <button
+                          type="button"
+                          className="mac-tab"
+                          key={project.id}
+                          ref={(node) => {
+                            tabRefs.current[index] = node;
+                          }}
+                          aria-current={index === inView ? "true" : undefined}
+                          onClick={() => jumpTo(index)}
+                        >
+                          {project.name}
+                        </button>
+                      ))}
+                    </div>
+                  </nav>
+                )}
                 <div className={ready ? "mac-preview is-hidden" : "mac-preview"} aria-hidden="true" inert>
                   <ProjectPreview />
                 </div>
                 <div
+                  ref={liveRef}
                   className={ready ? "mac-live is-shown" : "mac-live"}
                   inert={ready ? undefined : true}
                   aria-hidden={ready ? undefined : true}

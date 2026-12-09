@@ -9,7 +9,7 @@ export default function ProjectsBody({ onOpen }) {
         if (!detail) return null;
         const stack = project.stack.split("|").map((item) => item.trim());
         return (
-          <article className="mac-project" key={project.id}>
+          <article className="mac-project" key={project.id} data-project={project.id} tabIndex={-1}>
             <h3>{project.name}</h3>
             <p className="mac-kicker">{project.tagline}</p>
             <p>{detail.about}</p>

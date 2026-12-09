@@ -2046,12 +2046,108 @@
 /* Close gets its own strip at the top of each opened object, and the content
    scrolls below that strip, so it can never slide under the button. */
 .mac.is-open .mac-live {
-  top: 3.2rem;
+  top: var(--mac-bar-h, 3.2rem);
   padding-top: 0.4rem;
 }
 
 .mac.is-open .mac-screen {
   background: #fffcf7;
+}
+
+/* The open laptop's strip is a browser's tab bar: one tab per project. A tab
+   jumps to its project on the long page below, and the tab of the project in
+   view stays highlighted. The notch hangs over the middle of the strip's top,
+   so the bar is taller than the other objects' strips and the tabs run along
+   its bottom edge, under the notch. */
+.mac.is-open {
+  --mac-bar-h: 3.9rem;
+}
+
+.mac-tabs {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  height: var(--mac-bar-h, 3.2rem);
+  padding: 0 6rem 0 0.7rem;
+  border-bottom: 1px solid rgba(214, 150, 170, 0.45);
+  background: #f3ece5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.08s;
+}
+
+.mac-tabs.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* On a narrow screen the row scrolls sideways; focusing a tab scrolls it in. */
+.mac-tab-row {
+  display: flex;
+  gap: 0.2rem;
+  min-width: 0;
+  margin-bottom: -1px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.mac-tab-row::-webkit-scrollbar {
+  display: none;
+}
+
+.mac-tab {
+  flex: none;
+  min-height: 2.4rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 0.6rem 0.6rem 0 0;
+  background: transparent;
+  color: #5c463c;
+  font: 600 0.82rem/1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mac-tab:hover {
+  background: rgba(255, 252, 247, 0.7);
+  color: #3a2a24;
+}
+
+/* The tab in view joins the page, with a pink edge along its top. */
+.mac-tab[aria-current="true"] {
+  border-color: rgba(214, 150, 170, 0.45);
+  background: #fffcf7;
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 #e8a0b8;
+}
+
+/* Inset, because the scrolling row would clip an outline drawn outside. */
+.mac-tab:focus-visible {
+  outline: 2px solid #1c1c1c;
+  outline-offset: -4px;
+}
+
+@media (pointer: coarse) {
+  .mac-tab {
+    min-height: 2.75rem;
+  }
+}
+
+/* A tab moves focus to its project, so mark where focus landed. */
+.mac-live .mac-project:focus {
+  outline: none;
+}
+
+.mac-live .mac-project:focus-visible {
+  outline: 2px solid rgba(232, 160, 184, 0.85);
+  outline-offset: 0.4rem;
+  border-radius: 0.25rem;
 }
 
 .sheet.is-open .pose {
@@ -2193,6 +2289,7 @@
   /* A laptop scaled down to a phone's width makes Projects unreadable, so
      opened on a phone the frame steps aside and the screen becomes a sheet. */
   .mac.is-open {
+    --mac-bar-h: 3.2rem;
     width: calc(100vw - 1.5rem);
     height: calc(100dvh - 1.5rem);
   }
@@ -2271,6 +2368,7 @@
   .screen-preview,
   .mac-preview,
   .mac-live,
+  .mac-tabs,
   .mac-live > h2,
   .mac-live > .projects-page,
   .desk-dim,
