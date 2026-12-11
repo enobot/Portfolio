@@ -74,10 +74,12 @@ export const about = {
 };
 
 export const proficiencies = [
-  ["Languages", "C#, SQL (T-SQL), Python, TypeScript, JavaScript, Java, Kotlin, HTML/CSS"],
-  ["Backend & Data", ".NET, FastAPI, Node.js, Express, SQL Server, MySQL, PostgreSQL, MongoDB, SQLAlchemy, Alembic"],
-  ["Apps & Platforms", "React, REST APIs, Electron, Android SDK, Chrome Extensions (Manifest V3), Roslyn, Visual Studio SDK"],
-  ["Quality & Delivery", "pytest, Vitest, Playwright, Lighthouse, Chrome DevTools, Git, GitHub Actions, Docker"],
+  ["Languages", "C#, SQL (T-SQL), Python, TypeScript, JavaScript, Java, Kotlin"],
+  ["Backend & APIs", ".NET, FastAPI, Node.js, REST APIs, OAuth 2.0 (PKCE)"],
+  ["Databases & ORM", "SQL Server, MySQL, PostgreSQL, MongoDB, SQLAlchemy, Alembic"],
+  ["Frontend & Platforms", "React, HTML/CSS, Electron, Android SDK, Chrome Extensions (Manifest V3)"],
+  ["Developer Tooling", "Roslyn, Visual Studio SDK, Chrome DevTools"],
+  ["Testing & DevOps", "pytest, Vitest, Playwright, Git, GitHub Actions, Docker"],
 ];
 
 export const education = {
@@ -215,8 +217,7 @@ export const experience = [
     role: "IT Telecommunications Student Assistant",
     org: "school",
     bullets: [
-      "Resolved account, authentication, phone and network tickets for faculty, staff and students.",
-      "Configured Zoom Phone accounts and Ethernet data jacks, managed access permissions and wrote support guides.",
+      "Resolved account, authentication and network tickets; configured Zoom Phone and access permissions.",
     ],
   },
   {
@@ -290,21 +291,21 @@ export const resumeProjects = [
   {
     id: "tracec",
     name: "TraceC",
-    tagline: "C# extension for Visual Studio (in development)",
+    tagline: "Visual Studio productivity extension (in development)",
     stack: "C#, Roslyn, Visual Studio SDK",
     bullets: [
-      "Build semantic highlighting and advisory checks for uncommitted changes in separate core, C# and editor layers.",
-      "Blocked repository Git settings that could run commands or use the network during analysis; 601 automated tests pass.",
+      "Build Roslyn-based semantic highlighting with configurable shapes that make C# code easier to scan.",
+      "Add local checks of uncommitted changes on a layered core, hardened against repository-supplied Git commands.",
     ],
   },
   {
     id: "tracer",
-    tagline: "Windows screenshot assistant for ChatGPT (v1.0.0)",
+    tagline: "Windows screenshot assistant using ChatGPT (v1.0.0)",
     stack: "Electron, Node.js, JavaScript",
     bullets: [
-      "Built a desktop app that captures a screen region by global hotkey and streams ChatGPT answers with follow-ups.",
-      "Implemented OAuth 2.0 with PKCE, encrypted token storage, sandboxed renderers and sender-verified IPC; 102 tests.",
-      "Cut median shortcut-to-capture latency 16% (711 to 599 ms, 25 runs) by removing an unneeded wait.",
+      "Built a hotkey-driven desktop app that sends a selected screen region to ChatGPT and streams the answer.",
+      "Implemented OAuth 2.0 with PKCE, encrypted token storage, sandboxed renderers and sender-checked IPC.",
+      "Cut median shortcut-to-overlay latency 16% (711 to 599 ms, 25 captures) by removing an unneeded wait.",
     ],
   },
   {
@@ -312,18 +313,18 @@ export const resumeProjects = [
     tagline: "Step-by-step code visualizer",
     stack: "TypeScript, React, Web Workers, Pyodide",
     bullets: [
-      "Wrote a JavaScript tree-walking interpreter (no eval) and added line-by-line Python tracing through WebAssembly.",
-      "Reused unchanged snapshot state, cutting 200-node worker-to-page transfers about 95% (1.5 s to under 70 ms).",
+      "Wrote a tree-walking JavaScript interpreter (no eval); traced Python with CPython on WebAssembly in a Web Worker.",
+      "Cut result copy time about 94% (290 to 17 ms, 200-node list benchmark) by sharing unchanged snapshots.",
     ],
   },
   {
     id: "surfsafe",
-    tagline: "Privacy-first Chrome extension (v0.1.1 submitted)",
+    tagline: "Privacy-first Chrome extension (in Chrome Web Store review)",
     stack: "TypeScript, Manifest V3, Playwright",
     bullets: [
-      "Built on-device warnings for sensitive forms and lookalike sites that never read typed values or send data.",
-      "Cut content-script CPU time 65% against the earlier build on rapidly changing pages.",
-      "Added 12 languages in v0.2.0, including right-to-left Arabic; unit, accuracy and Playwright browser tests.",
+      "Built on-device warnings for sensitive forms and lookalike sites without reading typed values or sending data.",
+      "Cut content-script CPU time 65% (591 to 209 ms) on a field-rewriting stress test versus an earlier build.",
+      "Developed 12-language support, including right-to-left Arabic, for version 0.2.0.",
     ],
   },
   {
@@ -331,18 +332,18 @@ export const resumeProjects = [
     tagline: "Fitness planning app, web and Android",
     stack: "React, FastAPI, MySQL, Kotlin, Java",
     bullets: [
-      "Led a three-person course project; rebuilt accounts and added an exercise library and volume tracking.",
-      "Deployed a Dockerized API with Firebase token checks, database migrations and end-to-end tests in CI.",
-      "Built an Android version in Kotlin and Java that keeps data on the device.",
+      "Led the three-person course team, then continued alone: Firebase sign-in, exercise library and volume charts.",
+      "Deployed a Dockerized FastAPI service with Firebase token checks, Alembic migrations and CI end-to-end tests.",
+      "Built a Kotlin/Java Android version with on-device data storage.",
     ],
   },
   {
     id: "ratemyform",
-    tagline: "Founder and team lead, capstone prototype",
+    tagline: "Founder & Engineering Lead, capstone prototype",
     stack: "Python, MediaPipe, OpenCV",
     bullets: [
-      "Lead a five-person team building exercise-form feedback from video, with commercialization as the goal.",
-      "Built the squat prototype: pose estimation, rep detection and body-proportion-aware scoring, processed locally.",
+      "Lead a five-person capstone team building exercise-form feedback from recorded video.",
+      "Built a working squat prototype: pose estimation, rep detection, body-proportion-aware scoring, local processing.",
     ],
   },
 ].map((entry) => {

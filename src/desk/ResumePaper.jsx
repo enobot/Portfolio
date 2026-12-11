@@ -157,7 +157,7 @@ function ResumePaper({
                     , <SchoolLink />
                   </>
                 ) : (
-                  <>, {job.org}</>
+                  <>, <strong>{job.org}</strong></>
                 )}
               </p>
               <p className="place">{job.dates}</p>
@@ -181,7 +181,7 @@ function ResumePaper({
       </section>
 
       <section>
-        <h2>Projects</h2>
+        <h2>Selected Engineering Projects</h2>
         {resumeProjects.map((project) => {
           const control = projectControls[project.id];
           return (
