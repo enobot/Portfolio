@@ -74,11 +74,10 @@ export const about = {
 };
 
 export const proficiencies = [
-  ["Languages", "C#, SQL (T-SQL), Python, JavaScript, TypeScript, Java, C++, Kotlin, HTML/CSS"],
-  ["Frameworks & Backend", "React, Node.js, Express, FastAPI, .NET, Electron, Android SDK, Tailwind CSS"],
-  ["Databases", "SQL Server, MySQL, PostgreSQL, MongoDB, Firebase"],
-  ["Tools", "Git/GitHub, Playwright, Lighthouse, Chrome DevTools, k6, New Relic, NGINX, Vercel"],
-  ["Concepts", "REST APIs, OAuth 2.0 (PKCE), Chrome extensions (Manifest V3), automated testing, performance profiling"],
+  ["Languages", "C#, SQL (T-SQL), Python, TypeScript, JavaScript, Java, Kotlin, HTML/CSS"],
+  ["Backend & Data", ".NET, FastAPI, Node.js, Express, SQL Server, MySQL, PostgreSQL, MongoDB, SQLAlchemy, Alembic"],
+  ["Apps & Platforms", "React, REST APIs, Electron, Android SDK, Chrome Extensions (Manifest V3), Roslyn, Visual Studio SDK"],
+  ["Quality & Delivery", "pytest, Vitest, Playwright, Lighthouse, Chrome DevTools, Git, GitHub Actions, Docker"],
 ];
 
 export const education = {
@@ -207,8 +206,8 @@ export const experience = [
     role: "Software Engineer I",
     org: "Melissa",
     bullets: [
-      "Build backend and database features in C#/.NET and SQL on a data-quality engineering team.",
-      "Implement data validation, standardization and integration for millions of global records.",
+      "Develop backend and database features in C#/.NET and SQL on a data-quality engineering team.",
+      "Implement validation, standardization and integration logic for global datasets of millions of records.",
     ],
   },
   {
@@ -216,8 +215,8 @@ export const experience = [
     role: "IT Telecommunications Student Assistant",
     org: "school",
     bullets: [
-      "Resolved support tickets from faculty, staff and students covering account access, authentication, phone and network issues.",
-      "Configured Zoom Phone accounts and Ethernet data jacks, managed access permissions, and wrote troubleshooting guides.",
+      "Resolved account, authentication, phone and network tickets for faculty, staff and students.",
+      "Configured Zoom Phone accounts and Ethernet data jacks, managed access permissions and wrote support guides.",
     ],
   },
   {
@@ -289,76 +288,77 @@ export const tracer = {
  *  `projects` but not on the paper (Merry Nails is still on the laptop). */
 export const resumeProjects = [
   {
-    id: "tracer",
-    tagline: "Windows screenshot assistant for ChatGPT",
-    stack: "Electron, Node.js, JavaScript, OAuth 2.0 (PKCE)",
+    id: "tracec",
+    name: "TraceC",
+    tagline: "C# extension for Visual Studio (in development)",
+    stack: "C#, Roslyn, Visual Studio SDK",
     bullets: [
-      "Built and released (v1.0.0) an Electron app that freezes every monitor on a global hotkey, captures a selected region, and streams back a ChatGPT answer with follow-up questions.",
-      "Implemented Sign in with ChatGPT (OAuth 2.0 + PKCE); tokens stay in the main process, encrypted with safeStorage.",
-      "Sandboxed and network-isolated every renderer and verified the sender on every IPC call; 102 tests run on every push.",
-      "Cut shortcut-to-capture latency 16% (711 → 599 ms median), and the installed app starts warm in 305 ms.",
+      "Build semantic highlighting and advisory checks for uncommitted changes in separate core, C# and editor layers.",
+      "Blocked repository Git settings that could run commands or use the network during analysis; 601 automated tests pass.",
     ],
   },
   {
-    id: "ratemyform",
-    tagline: "Founder & President · Personalized exercise-form feedback app",
-    stack: "Python, Streamlit, MediaPipe, OpenCV, pytest",
+    id: "tracer",
+    tagline: "Windows screenshot assistant for ChatGPT (v1.0.0)",
+    stack: "Electron, Node.js, JavaScript",
     bullets: [
-      "Lead a 5-person engineering team, taking our senior capstone project toward commercialization.",
-      "Built the working prototype, starting with squats: MediaPipe tracks 33 body landmarks per frame, a knee-angle state machine counts reps, and each rep is scored out of 10 with every deduction explained.",
-      "Personalized the torso-lean limit (±10°) from body proportions, so on synthetic test data the same 50° lean scores 10.0 or 7.6 by body type; videos stay on the user's computer, and 166 pytest tests pass.",
+      "Built a desktop app that captures a screen region by global hotkey and streams ChatGPT answers with follow-ups.",
+      "Implemented OAuth 2.0 with PKCE, encrypted token storage, sandboxed renderers and sender-verified IPC; 102 tests.",
+      "Cut median shortcut-to-capture latency 16% (711 to 599 ms, 25 runs) by removing an unneeded wait.",
     ],
   },
   {
     id: "drawgorithms",
-    tagline: "Step-by-step code visualizer for interview practice",
-    stack: "React, TypeScript, Web Workers, Vitest",
+    tagline: "Step-by-step code visualizer",
+    stack: "TypeScript, React, Web Workers, Pyodide",
     bullets: [
-      "Built a browser app that runs JavaScript in its own tree-walking interpreter (Web Worker, no eval) and draws variables, data structures and the call stack step by step.",
-      "Shared unchanged state snapshots between steps, cutting the worker-to-page hand-off for a 200-node list reversal from about 1.5 s to 66–70 ms (about 22× faster).",
+      "Wrote a JavaScript tree-walking interpreter (no eval) and added line-by-line Python tracing through WebAssembly.",
+      "Reused unchanged snapshot state, cutting 200-node worker-to-page transfers about 95% (1.5 s to under 70 ms).",
     ],
   },
   {
     id: "surfsafe",
-    tagline: "Privacy-first Chrome extension",
-    stack: "TypeScript, Chrome Extensions API (Manifest V3), Playwright",
+    tagline: "Privacy-first Chrome extension (v0.1.1 submitted)",
+    stack: "TypeScript, Manifest V3, Playwright",
     bullets: [
-      "Built an extension that warns non-technical users when a form asks for SSNs, card or bank numbers, IDs or health data, using field metadata only; it never reads typed values or sends data.",
-      "Added on-device checks for HTTP pages, HTTP form actions and lookalike domains, with warnings in a closed shadow DOM.",
-      "Benchmarked on 10 page types: median time to the first reminder is 56–82 ms on login, registration and checkout pages, typing latency is unchanged, and content-script CPU time fell 65% on pages that rewrite fields every 50 ms.",
-      "Tested with unit, accuracy and Playwright suites; submitted to the Chrome Web Store in 12 languages.",
+      "Built on-device warnings for sensitive forms and lookalike sites that never read typed values or send data.",
+      "Cut content-script CPU time 65% against the earlier build on rapidly changing pages.",
+      "Added 12 languages in v0.2.0, including right-to-left Arabic; unit, accuracy and Playwright browser tests.",
     ],
   },
   {
     id: "fittmm",
-    tagline: "Fitness planning app, web + Android",
-    stack: "React, FastAPI, MySQL, Kotlin, Java, Firebase",
+    tagline: "Fitness planning app, web and Android",
+    stack: "React, FastAPI, MySQL, Kotlin, Java",
     bullets: [
-      "Founded FITTMM and led its 3-person team; managed the repo and merged 11 of the team's 16 pull requests.",
-      "Developed the React frontend on a FastAPI/MySQL backend; building an Android version in Kotlin and Java with Google sign-in and data kept on the phone.",
+      "Led a three-person course project; rebuilt accounts and added an exercise library and volume tracking.",
+      "Deployed a Dockerized API with Firebase token checks, database migrations and end-to-end tests in CI.",
+      "Built an Android version in Kotlin and Java that keeps data on the device.",
+    ],
+  },
+  {
+    id: "ratemyform",
+    tagline: "Founder and team lead, capstone prototype",
+    stack: "Python, MediaPipe, OpenCV",
+    bullets: [
+      "Lead a five-person team building exercise-form feedback from video, with commercialization as the goal.",
+      "Built the squat prototype: pose estimation, rep detection and body-proportion-aware scoring, processed locally.",
     ],
   },
 ].map((entry) => {
   const project = projects.find((item) => item.id === entry.id);
-  return { ...project, ...entry, bullets: entry.bullets ?? project.bullets };
+  return { ...project, ...entry };
 });
 
 export const resumeEducation = {
   degree: "B.S. Computer Science",
   gpa: "GPA: 3.71/4.00",
   when: "Expected May 2027",
-  honors: "Dean's List (Fall 2025, Spring 2026) · Emeritus Scholarship (merit-based) · Osher Reentry Scholarship",
-  award: {
-    title: "Associated Students Inc. (ASI) Scholarship Recipient",
-    when: "Cal State Fullerton | Spring 2027",
-    bullet:
-      "Awarded merit- and essay-based scholarship by CSUF's student government organization in recognition of academic standing and campus engagement.",
-  },
+  honors: "Dean's List (Fall 2025, Spring 2026); ASI, Emeritus and Osher Reentry Scholarships",
   coursework:
-    "Data Structures, Software Engineering, Operating Systems, SaaS Architecture, Cybersecurity Foundations",
-  // Shown in italics after the finished courses.
+    "Data Structures, Operating Systems, Software Engineering, SaaS Architecture, Cybersecurity Foundations",
   courseworkInProgress:
-    "Algorithm Engineering, File Structures & Databases, Web Front-End Engineering",
+    "Algorithm Engineering, Compilers & Languages, File Structures & Databases",
   certificate: "Software Engineering Immersive Certificate",
   certificateFrom: "Hack Reactor",
 };

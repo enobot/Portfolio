@@ -115,6 +115,10 @@ function ResumePaper({
           )}
         </h1>
         <p className="contact-line">
+          <span>Software Engineer</span>
+          <span className="dot" aria-hidden="true">
+            ·
+          </span>
           <span>{profile.location}</span>
           <span className="dot" aria-hidden="true">
             ·
@@ -228,15 +232,11 @@ function ResumePaper({
         <p className="skill-line">
           <strong>Honors:</strong> {resumeEducation.honors}
         </p>
-        <p className="role">
-          <strong>{resumeEducation.award.title}</strong> – {resumeEducation.award.when}
-        </p>
-        <ul>
-          <li>{resumeEducation.award.bullet}</li>
-        </ul>
         <p className="skill-line">
-          <strong>Relevant Coursework:</strong> {resumeEducation.coursework};{" "}
-          <em>In&nbsp;progress: {resumeEducation.courseworkInProgress}</em>
+          <strong>Coursework:</strong> {resumeEducation.coursework}
+        </p>
+        <p className="skill-line">
+          <strong>In progress:</strong> {resumeEducation.courseworkInProgress}
         </p>
         <p className="role">
           <strong>{resumeEducation.certificate}</strong>, {resumeEducation.certificateFrom}
