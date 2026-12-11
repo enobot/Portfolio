@@ -348,6 +348,12 @@ export const resumeEducation = {
   gpa: "GPA: 3.71/4.00",
   when: "Expected May 2027",
   honors: "Dean's List (Fall 2025, Spring 2026) · Emeritus Scholarship (merit-based) · Osher Reentry Scholarship",
+  award: {
+    title: "Associated Students Inc. (ASI) Scholarship Recipient",
+    when: "Cal State Fullerton | Spring 2027",
+    bullet:
+      "Awarded merit- and essay-based scholarship by CSUF's student government organization in recognition of academic standing and campus engagement.",
+  },
   coursework:
     "Data Structures, Software Engineering, Operating Systems, SaaS Architecture, Cybersecurity Foundations",
   // Shown in italics after the finished courses.

@@ -228,6 +228,12 @@ function ResumePaper({
         <p className="skill-line">
           <strong>Honors:</strong> {resumeEducation.honors}
         </p>
+        <p className="role">
+          <strong>{resumeEducation.award.title}</strong> – {resumeEducation.award.when}
+        </p>
+        <ul>
+          <li>{resumeEducation.award.bullet}</li>
+        </ul>
         <p className="skill-line">
           <strong>Relevant Coursework:</strong> {resumeEducation.coursework};{" "}
           <em>In&nbsp;progress: {resumeEducation.courseworkInProgress}</em>
